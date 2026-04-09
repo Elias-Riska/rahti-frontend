@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP Frontend</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <h3>My public IP is <span id="ip"></span></h3>
+
+        <script>
+            const apiUrl = "https://riskaeli-rahti-webbkomm-git-webbkomm-openshift.2.rahtiapp.fi/api/ip";
+                    async function getIP() {
+                    const res = await fetch(apiUrl)
+                    const data = await res.json();
+                console.log(data);
+                document.getElementById("ip").textContent = data.ip;
+            }
+            getIP();
+
+
+        </script>
+
+</body>
+</html>
